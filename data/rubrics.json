@@ -1,0 +1,44 @@
+[
+    {
+      "id": "star",
+      "slots": [
+        {
+          "name": "situation",
+          "description": "Sets the context: where, when, who"
+        },
+        {
+          "name": "task",
+          "description": "States their specific responsibility or goal"
+        },
+        {
+          "name": "action",
+          "description": "Describes what they personally did"
+        },
+        {
+          "name": "result",
+          "description": "States the outcome, ideally with a measurable effect"
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "slots": [
+        {
+          "name": "approach",
+          "description": "Explains the method or algorithm they would use, step by step"
+        },
+        {
+          "name": "correctness",
+          "description": "The approach would actually produce the right answer"
+        },
+        {
+          "name": "complexity",
+          "description": "States time and space complexity or performance reasoning"
+        },
+        {
+          "name": "edge_cases",
+          "description": "Considers edge cases such as empty input, duplicates, or very large input"
+        }
+      ]
+    }
+  ]

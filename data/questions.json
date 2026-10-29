@@ -1,0 +1,156 @@
+[
+    {
+      "id": "q_beh_001",
+      "type": "behavioral",
+      "topic": "conflict",
+      "difficulty": 1,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Tell me about a time you disagreed with a teammate. How did you handle it?",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_002",
+      "type": "behavioral",
+      "topic": "teamwork",
+      "difficulty": 1,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Describe a time you worked on a team project and what your contribution was.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_003",
+      "type": "behavioral",
+      "topic": "deadline",
+      "difficulty": 2,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Tell me about a time you had to meet a tight deadline.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_004",
+      "type": "behavioral",
+      "topic": "failure",
+      "difficulty": 2,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Describe a project or task that did not go as planned. What happened?",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_005",
+      "type": "behavioral",
+      "topic": "leadership",
+      "difficulty": 2,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Tell me about a time you led or guided others without formal authority.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_006",
+      "type": "behavioral",
+      "topic": "learning",
+      "difficulty": 2,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Tell me about a time you had to learn a new technology quickly.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_007",
+      "type": "behavioral",
+      "topic": "ambiguity",
+      "difficulty": 3,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Describe a time you had to make progress on a problem with unclear requirements.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_008",
+      "type": "behavioral",
+      "topic": "feedback",
+      "difficulty": 3,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Tell me about a time you received critical feedback and what you did with it.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_beh_009",
+      "type": "behavioral",
+      "topic": "tradeoff",
+      "difficulty": 3,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Tell me about a time you had to make a difficult technical tradeoff.",
+      "rubric_id": "star"
+    },
+    {
+      "id": "q_tech_001",
+      "type": "technical",
+      "topic": "data-structures",
+      "difficulty": 1,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "Explain how a hash map works and the time complexity of its main operations.",
+      "rubric_id": "technical"
+    },
+    {
+      "id": "q_tech_002",
+      "type": "technical",
+      "topic": "algorithms",
+      "difficulty": 2,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "How would you check whether a string is a palindrome? Walk me through your approach.",
+      "rubric_id": "technical"
+    },
+    {
+      "id": "q_tech_003",
+      "type": "technical",
+      "topic": "algorithms",
+      "difficulty": 2,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "How would you find the two numbers in an array that add up to a target value?",
+      "rubric_id": "technical"
+    },
+    {
+      "id": "q_tech_004",
+      "type": "technical",
+      "topic": "databases",
+      "difficulty": 3,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "How would you design a table and indexes to look up a user's recent orders quickly?",
+      "rubric_id": "technical"
+    },
+    {
+      "id": "q_tech_005",
+      "type": "technical",
+      "topic": "algorithms",
+      "difficulty": 3,
+      "roles": [
+        "software engineer"
+      ],
+      "text": "How would you detect a cycle in a linked list?",
+      "rubric_id": "technical"
+    }
+  ]
