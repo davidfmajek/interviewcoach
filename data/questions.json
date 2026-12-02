@@ -1,156 +1,447 @@
 [
-    {
-      "id": "q_beh_001",
-      "type": "behavioral",
-      "topic": "conflict",
-      "difficulty": 1,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Tell me about a time you disagreed with a teammate. How did you handle it?",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_002",
-      "type": "behavioral",
-      "topic": "teamwork",
-      "difficulty": 1,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Describe a time you worked on a team project and what your contribution was.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_003",
-      "type": "behavioral",
-      "topic": "deadline",
-      "difficulty": 2,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Tell me about a time you had to meet a tight deadline.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_004",
-      "type": "behavioral",
-      "topic": "failure",
-      "difficulty": 2,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Describe a project or task that did not go as planned. What happened?",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_005",
-      "type": "behavioral",
-      "topic": "leadership",
-      "difficulty": 2,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Tell me about a time you led or guided others without formal authority.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_006",
-      "type": "behavioral",
-      "topic": "learning",
-      "difficulty": 2,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Tell me about a time you had to learn a new technology quickly.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_007",
-      "type": "behavioral",
-      "topic": "ambiguity",
-      "difficulty": 3,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Describe a time you had to make progress on a problem with unclear requirements.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_008",
-      "type": "behavioral",
-      "topic": "feedback",
-      "difficulty": 3,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Tell me about a time you received critical feedback and what you did with it.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_beh_009",
-      "type": "behavioral",
-      "topic": "tradeoff",
-      "difficulty": 3,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Tell me about a time you had to make a difficult technical tradeoff.",
-      "rubric_id": "star"
-    },
-    {
-      "id": "q_tech_001",
-      "type": "technical",
-      "topic": "data-structures",
-      "difficulty": 1,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "Explain how a hash map works and the time complexity of its main operations.",
-      "rubric_id": "technical"
-    },
-    {
-      "id": "q_tech_002",
-      "type": "technical",
-      "topic": "algorithms",
-      "difficulty": 2,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "How would you check whether a string is a palindrome? Walk me through your approach.",
-      "rubric_id": "technical"
-    },
-    {
-      "id": "q_tech_003",
-      "type": "technical",
-      "topic": "algorithms",
-      "difficulty": 2,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "How would you find the two numbers in an array that add up to a target value?",
-      "rubric_id": "technical"
-    },
-    {
-      "id": "q_tech_004",
-      "type": "technical",
-      "topic": "databases",
-      "difficulty": 3,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "How would you design a table and indexes to look up a user's recent orders quickly?",
-      "rubric_id": "technical"
-    },
-    {
-      "id": "q_tech_005",
-      "type": "technical",
-      "topic": "algorithms",
-      "difficulty": 3,
-      "roles": [
-        "software engineer"
-      ],
-      "text": "How would you detect a cycle in a linked list?",
-      "rubric_id": "technical"
-    }
-  ]
+  {
+    "id": "q_beh_001", "type": "behavioral", "topic": "conflict", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you disagreed with a teammate. How did you handle it?"
+  },
+  {
+    "id": "q_beh_002", "type": "behavioral", "topic": "teamwork", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you worked on a team project and what your contribution was."
+  },
+  {
+    "id": "q_beh_003", "type": "behavioral", "topic": "deadline", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you had to meet a tight deadline."
+  },
+  {
+    "id": "q_beh_004", "type": "behavioral", "topic": "failure", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a project or task that did not go as planned. What happened?"
+  },
+  {
+    "id": "q_beh_005", "type": "behavioral", "topic": "leadership", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you led or guided others without formal authority."
+  },
+  {
+    "id": "q_beh_006", "type": "behavioral", "topic": "learning", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you had to learn a new technology quickly."
+  },
+  {
+    "id": "q_beh_007", "type": "behavioral", "topic": "ambiguity", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you had to make progress on a problem with unclear requirements."
+  },
+  {
+    "id": "q_beh_008", "type": "behavioral", "topic": "feedback", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you received critical feedback and what you did with it."
+  },
+  {
+    "id": "q_beh_009", "type": "behavioral", "topic": "tradeoff", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you had to make a difficult technical tradeoff."
+  },
+  {
+    "id": "q_beh_010", "type": "behavioral", "topic": "motivation", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a project you are most proud of and what made it meaningful to you."
+  },
+  {
+    "id": "q_beh_011", "type": "behavioral", "topic": "communication", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you had to explain a complex technical idea to someone without a technical background."
+  },
+  {
+    "id": "q_beh_012", "type": "behavioral", "topic": "helping-others", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you helped a teammate who was stuck or struggling."
+  },
+  {
+    "id": "q_beh_013", "type": "behavioral", "topic": "time-management", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you had to manage several tasks at once. How did you decide what to work on first?"
+  },
+  {
+    "id": "q_beh_014", "type": "behavioral", "topic": "initiative", "difficulty": 1,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you spotted a problem and fixed it without being asked."
+  },
+  {
+    "id": "q_beh_015", "type": "behavioral", "topic": "prioritization", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you had to say no to a request because of competing priorities."
+  },
+  {
+    "id": "q_beh_016", "type": "behavioral", "topic": "collaboration", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you worked closely with someone whose working style was very different from yours."
+  },
+  {
+    "id": "q_beh_017", "type": "behavioral", "topic": "mistake", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a mistake you made that had an impact on your team. What did you do?"
+  },
+  {
+    "id": "q_beh_018", "type": "behavioral", "topic": "mentoring", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you helped a colleague grow or improve a specific skill."
+  },
+  {
+    "id": "q_beh_019", "type": "behavioral", "topic": "ownership", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you took on work outside your usual responsibilities."
+  },
+  {
+    "id": "q_beh_020", "type": "behavioral", "topic": "persuasion", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you persuaded a skeptical teammate or stakeholder to adopt your approach."
+  },
+  {
+    "id": "q_beh_021", "type": "behavioral", "topic": "process-improvement", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you improved an inefficient or repetitive process."
+  },
+  {
+    "id": "q_beh_022", "type": "behavioral", "topic": "performance", "difficulty": 2,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you significantly improved the performance or reliability of a system."
+  },
+  {
+    "id": "q_beh_023", "type": "behavioral", "topic": "ethics", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you faced an ethical dilemma at work and how you resolved it."
+  },
+  {
+    "id": "q_beh_024", "type": "behavioral", "topic": "cross-functional", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you coordinated work across multiple teams with different goals."
+  },
+  {
+    "id": "q_beh_025", "type": "behavioral", "topic": "incomplete-information", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you had to make an important decision without having all the information you needed."
+  },
+  {
+    "id": "q_beh_026", "type": "behavioral", "topic": "risk", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Describe a time you took a calculated risk at work. What was the outcome?"
+  },
+  {
+    "id": "q_beh_027", "type": "behavioral", "topic": "pushback", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you disagreed with a decision your manager made. How did you handle it?"
+  },
+  {
+    "id": "q_beh_028", "type": "behavioral", "topic": "pressure", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a high-pressure situation where a lot was riding on your work. How did you manage it?"
+  },
+  {
+    "id": "q_beh_029", "type": "behavioral", "topic": "values", "difficulty": 3,
+    "roles": ["any"], "rubric_id": "star",
+    "text": "Tell me about a time you stood by a decision or value that was unpopular."
+  },
+
+  {
+    "id": "q_swe_001", "type": "technical", "topic": "data-structures", "difficulty": 1,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "Explain how a hash map works and the time complexity of its main operations."
+  },
+  {
+    "id": "q_swe_002", "type": "technical", "topic": "algorithms", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you check whether a string is a palindrome? Walk me through your approach."
+  },
+  {
+    "id": "q_swe_003", "type": "technical", "topic": "algorithms", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you find the two numbers in an array that add up to a target value?"
+  },
+  {
+    "id": "q_swe_004", "type": "technical", "topic": "databases", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you design a table and indexes to look up a user's recent orders quickly?"
+  },
+  {
+    "id": "q_swe_005", "type": "technical", "topic": "algorithms", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you detect a cycle in a linked list?"
+  },
+  {
+    "id": "q_swe_006", "type": "technical", "topic": "strings", "difficulty": 1,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you check whether two strings are anagrams of each other?"
+  },
+  {
+    "id": "q_swe_007", "type": "technical", "topic": "linked-lists", "difficulty": 1,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you reverse a singly linked list? Walk through your approach."
+  },
+  {
+    "id": "q_swe_008", "type": "technical", "topic": "data-structures", "difficulty": 1,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you use a stack to check whether the parentheses in a string are balanced?"
+  },
+  {
+    "id": "q_swe_009", "type": "technical", "topic": "data-structures", "difficulty": 1,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "What is the difference between a stack and a queue? Give a real-world use case for each."
+  },
+  {
+    "id": "q_swe_010", "type": "technical", "topic": "trees", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you find the height of a binary tree?"
+  },
+  {
+    "id": "q_swe_011", "type": "technical", "topic": "strings", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you find the longest substring without repeating characters?"
+  },
+  {
+    "id": "q_swe_012", "type": "technical", "topic": "algorithms", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you implement binary search on a sorted array? What is its time complexity and why?"
+  },
+  {
+    "id": "q_swe_013", "type": "technical", "topic": "oop", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "What is the difference between inheritance and composition? When would you prefer each?"
+  },
+  {
+    "id": "q_swe_014", "type": "technical", "topic": "databases", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you write a SQL query to find the second-highest salary in an employees table?"
+  },
+  {
+    "id": "q_swe_015", "type": "technical", "topic": "graphs", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you traverse a graph to find whether a path exists between two nodes?"
+  },
+  {
+    "id": "q_swe_016", "type": "technical", "topic": "arrays", "difficulty": 2,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you find the most frequent element in an unsorted array?"
+  },
+  {
+    "id": "q_swe_017", "type": "technical", "topic": "dynamic-programming", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you find the longest common subsequence of two strings? Walk through your approach."
+  },
+  {
+    "id": "q_swe_018", "type": "technical", "topic": "system-design", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you design a URL shortener? Walk me through the main components and the key tradeoffs."
+  },
+  {
+    "id": "q_swe_019", "type": "technical", "topic": "trees", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you serialize and deserialize a binary tree so it can be reconstructed exactly?"
+  },
+  {
+    "id": "q_swe_020", "type": "technical", "topic": "concurrency", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "What is a race condition? Give an example and explain how you would prevent it in code."
+  },
+  {
+    "id": "q_swe_021", "type": "technical", "topic": "databases", "difficulty": 3,
+    "roles": ["software engineer"], "rubric_id": "technical",
+    "text": "How would you write a SQL query to find users who made at least one purchase every month for the past six months?"
+  },
+
+  {
+    "id": "q_pm_001", "type": "technical", "topic": "prioritization", "difficulty": 1,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you prioritize a backlog of features when engineering capacity is limited?"
+  },
+  {
+    "id": "q_pm_002", "type": "technical", "topic": "metrics", "difficulty": 1,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you define success metrics for a new user onboarding flow?"
+  },
+  {
+    "id": "q_pm_003", "type": "technical", "topic": "strategy", "difficulty": 1,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you decide whether to build a feature in-house or buy a third-party solution?"
+  },
+  {
+    "id": "q_pm_004", "type": "technical", "topic": "experimentation", "difficulty": 2,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "Walk me through how you would design an A/B test to measure the impact of a new feature."
+  },
+  {
+    "id": "q_pm_005", "type": "technical", "topic": "analytics", "difficulty": 2,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "A key metric has dropped 20% week over week. How would you investigate it?"
+  },
+  {
+    "id": "q_pm_006", "type": "technical", "topic": "go-to-market", "difficulty": 2,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you approach launching a product in a new market you know little about?"
+  },
+  {
+    "id": "q_pm_007", "type": "technical", "topic": "roadmap", "difficulty": 2,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you build a product roadmap for a team that keeps getting pulled into unplanned work?"
+  },
+  {
+    "id": "q_pm_008", "type": "technical", "topic": "system-design", "difficulty": 3,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you design the product roadmap for a two-sided marketplace from scratch?"
+  },
+  {
+    "id": "q_pm_009", "type": "technical", "topic": "competition", "difficulty": 3,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "A competitor just shipped a feature your top customers are requesting. How do you respond?"
+  },
+  {
+    "id": "q_pm_010", "type": "technical", "topic": "sunset", "difficulty": 3,
+    "roles": ["product manager"], "rubric_id": "product",
+    "text": "How would you decide whether to sunset a product that still has active users?"
+  },
+
+  {
+    "id": "q_mle_001", "type": "technical", "topic": "fundamentals", "difficulty": 1,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "What is the difference between supervised and unsupervised learning? Give an example of each."
+  },
+  {
+    "id": "q_mle_002", "type": "technical", "topic": "generalization", "difficulty": 1,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "What is overfitting? How would you detect it and what would you do to fix it?"
+  },
+  {
+    "id": "q_mle_003", "type": "technical", "topic": "fundamentals", "difficulty": 1,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "What is the difference between precision and recall? When would you optimize for one over the other?"
+  },
+  {
+    "id": "q_mle_004", "type": "technical", "topic": "bias-variance", "difficulty": 2,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "Explain the bias-variance tradeoff. How does it influence your choice of model?"
+  },
+  {
+    "id": "q_mle_005", "type": "technical", "topic": "imbalanced-data", "difficulty": 2,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "How would you handle a highly imbalanced dataset in a binary classification problem?"
+  },
+  {
+    "id": "q_mle_006", "type": "technical", "topic": "evaluation", "difficulty": 2,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "What is cross-validation and why is it important? Walk through how you would apply it."
+  },
+  {
+    "id": "q_mle_007", "type": "technical", "topic": "recommender-systems", "difficulty": 2,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "How would you evaluate the quality of a recommendation system? What metrics would you use?"
+  },
+  {
+    "id": "q_mle_008", "type": "technical", "topic": "system-design", "difficulty": 3,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "How would you design an ML system to detect fraudulent transactions in real time?"
+  },
+  {
+    "id": "q_mle_009", "type": "technical", "topic": "optimization", "difficulty": 3,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "Walk me through how gradient descent works. What can go wrong and how would you address it?"
+  },
+  {
+    "id": "q_mle_010", "type": "technical", "topic": "production", "difficulty": 3,
+    "roles": ["machine learning engineer"], "rubric_id": "technical",
+    "text": "How would you detect and handle data drift in a model that has been running in production for six months?"
+  },
+
+  {
+    "id": "q_cyber_001", "type": "technical", "topic": "cryptography", "difficulty": 1,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "What is the difference between symmetric and asymmetric encryption? When would you use each?"
+  },
+  {
+    "id": "q_cyber_002", "type": "technical", "topic": "web-security", "difficulty": 1,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "What is a SQL injection attack? How would you prevent it?"
+  },
+  {
+    "id": "q_cyber_003", "type": "technical", "topic": "web-security", "difficulty": 1,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "What is cross-site scripting (XSS)? Explain the difference between stored and reflected XSS and how you would prevent each."
+  },
+  {
+    "id": "q_cyber_004", "type": "technical", "topic": "networking", "difficulty": 2,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "How does TLS work? Walk me through the handshake and what it protects against."
+  },
+  {
+    "id": "q_cyber_005", "type": "technical", "topic": "cloud-security", "difficulty": 2,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "What is the principle of least privilege and how would you apply it in a cloud environment?"
+  },
+  {
+    "id": "q_cyber_006", "type": "technical", "topic": "api-security", "difficulty": 2,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "How would you secure a REST API that is exposed to the public internet?"
+  },
+  {
+    "id": "q_cyber_007", "type": "technical", "topic": "incident-response", "difficulty": 2,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "A developer accidentally committed an API key to a public repository. Walk me through how you would respond."
+  },
+  {
+    "id": "q_cyber_008", "type": "technical", "topic": "threat-modeling", "difficulty": 3,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "How would you design an authentication system for a customer-facing API? Walk through your threat model."
+  },
+  {
+    "id": "q_cyber_009", "type": "technical", "topic": "threat-modeling", "difficulty": 3,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "How would you approach threat modeling for a new feature that processes user-uploaded files?"
+  },
+  {
+    "id": "q_cyber_010", "type": "technical", "topic": "ai-security", "difficulty": 3,
+    "roles": ["cybersecurity engineer"], "rubric_id": "security",
+    "text": "What are the main security risks of running an LLM feature in production, and how would you mitigate them?"
+  },
+
+  {
+    "id": "q_de_001", "type": "technical", "topic": "fundamentals", "difficulty": 1,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "What is the difference between a data warehouse and a data lake? When would you use each?"
+  },
+  {
+    "id": "q_de_002", "type": "technical", "topic": "fundamentals", "difficulty": 1,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "What does ETL stand for? Walk me through what happens at each step."
+  },
+  {
+    "id": "q_de_003", "type": "technical", "topic": "streaming", "difficulty": 2,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "How would you design a pipeline to ingest and process a high-volume stream of events in near real time?"
+  },
+  {
+    "id": "q_de_004", "type": "technical", "topic": "streaming", "difficulty": 2,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "How would you handle late-arriving data in a streaming pipeline?"
+  },
+  {
+    "id": "q_de_005", "type": "technical", "topic": "performance", "difficulty": 2,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "What is data partitioning and why does it matter for query performance?"
+  },
+  {
+    "id": "q_de_006", "type": "technical", "topic": "reliability", "difficulty": 3,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "How would you design a pipeline that reliably processes 100 million rows per day with guaranteed delivery?"
+  },
+  {
+    "id": "q_de_007", "type": "technical", "topic": "data-quality", "difficulty": 3,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "How would you detect and handle data quality issues automatically in a production pipeline?"
+  },
+  {
+    "id": "q_de_008", "type": "technical", "topic": "schema-design", "difficulty": 3,
+    "roles": ["data engineer"], "rubric_id": "technical",
+    "text": "How would you design a fact table schema to track user activity events across multiple products?"
+  }
+]

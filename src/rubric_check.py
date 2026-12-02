@@ -20,7 +20,9 @@ question, a rubric made of slots, and the candidate's answer. For each slot, dec
 the answer covers it.
 
 Status definitions:
-- "present": the answer clearly and specifically covers the slot.
+- "present": the answer covers the slot well enough that the criterion is satisfied. An implicit
+  or embedded demonstration counts as "present" if the logic makes it clearly evident; the
+  candidate does not need to state each part as a separate sentence.
 - "partial": the slot is mentioned but vague, generic, or incomplete.
 - "missing": the answer does not cover the slot at all.
 

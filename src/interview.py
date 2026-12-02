@@ -4,7 +4,6 @@ One turn: user answer -> rubric check (LLM) -> tracker -> dialogue manager (rule
 -> reply (LLM words it) -> bot reply. Data files live in the repo's data/ folder.
 """
 import json
-from functools import lru_cache
 from pathlib import Path
 
 from . import dialogue_manager as dm
@@ -15,7 +14,6 @@ from .scoring import select_question
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
-@lru_cache(maxsize=None)
 def _load(name: str):
     path = DATA_DIR / name
     return json.loads(path.read_text()) if path.exists() else None

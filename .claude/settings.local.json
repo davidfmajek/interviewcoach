@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(source:*)",
+      "WebSearch",
+      "Bash(pkill:*)",
+      "Bash(.venv/Scripts/python.exe:*)"
+    ]
+  }
+}
