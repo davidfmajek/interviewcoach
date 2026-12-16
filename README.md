@@ -1,6 +1,6 @@
 # InterviewCoach
 
-A mock interview coach for behavioral and technical interviews. A rule-based **dialogue manager** controls the interview (what to ask, when to probe, when to move on), while an LLM only judges answers against a rubric and words the replies. Group 6, CMSC 412/612 Neurosymbolic Text Generation, UMBC.
+A mock interview coach for behavioral, technical and mixed interviews. A rule-based **dialogue manager** controls the interview (what to ask, when to probe, when to move on), while an LLM only judges answers against a rubric and words the replies. Group 6, CMSC 412/612 Neurosymbolic Text Generation, UMBC.
 
 Team: David Majekodunmi (core system), Joey Peralta (UI and evaluation), Minasse Betru (data and rubrics).
 
@@ -33,14 +33,14 @@ Stages: `ASK`, `PROBE`, `HINT`, `TRANSITION`, `CLOSING`. After each answer, the 
 
 ### Scoring
 
-Score per question = 100 × mean of slot values (`present` = 1, `partial` = 0.5, `missing` = 0), rounded down. Difficulty (1–3) goes up one level at ≥ 75, down one below 50, and stays otherwise. Overall score is the floor of the mean of question scores.
+Score per question = 100 × mean of slot values (`present` = 1, `partial` = 0.5, `missing` = 0), rounded down. Difficulty (1–3) rises one level after two consecutive non-skipped questions scoring at least 75. Each increase resets the streak. A score below 50 lowers difficulty immediately. Overall score is the floor of the mean of question scores.
 
 ### Rubrics
 
 | ID          | Used for                 | Slots                                               |
 | ----------- | ------------------------ | --------------------------------------------------- |
 | `star`      | All behavioral questions | situation, task, action, result                     |
-| `technical` | SWE, MLE, data engineer  | approach, correctness, complexity, edgecases        |
+| `technical` | SWE, MLE, data engineer  | approach, correctness, complexity, edge_cases        |
 | `product`   | Product manager          | problemframing, approach, tradeoffs, successmetrics |
 | `security`  | Cybersecurity engineer   | threat, approach, correctness, depth                |
 
@@ -74,7 +74,7 @@ python -m src.llm    # should print a short greeting
 streamlit run app/app.py
 ```
 
-Opens at `http://localhost:8501`. Choose a role and interview type, optionally paste a job description, set the number of questions, and press Start. The side panel shows the stage, question number, difficulty, follow-ups used, and rubric progress ( present, partial, missing). A scorecard appears at the end.
+Opens at `http://localhost:8501`. Mixed interviews alternate behavioral and technical questions, beginning with behavioral. The slider respects the available bank for the selected role. Choose a role and interview type, optionally paste a job description, set the number of questions, and press Start. The side panel shows the stage, question number, difficulty, follow-ups used, and rubric progress ( present, partial, missing). Skip keeps credit earned so far. End interview discards the current question and scores completed questions only. If none are complete, it returns to setup. The downloadable JSON scorecard contains quoted answer excerpts. Keep it private.
 
 **Terminal (developer tool):**
 
@@ -145,6 +145,26 @@ All LLM calls use prompting only — no training, no fine-tuning. The rubric che
 
 ---
 
+## Verification and evaluation
+
+Run the offline tests from the repository root with `python -m unittest discover -v`. They simulate model responses and need no key.
+
+For a live smoke test, configure the API key and run `python -m eval.compare eval/example.json --runs 3`. This sends the examples to the configured model and uses at least two API requests per answer per run. The two synthetic examples only demonstrate the format.
+
+For the project evaluation, have people independently label held-out answers using the slot names in `data/rubrics.json`. Resolve disagreements before testing. Keep examples used in prompts out of the evaluation set. Use anonymized answers and run:
+
+```bash
+python -m eval.compare data/test_answers.json --runs 5 > results.json
+```
+
+Each run compares the app's rubric check and deterministic scoring against a direct LLM score using the same question, answer, role, rubric, model and temperature zero. This measures single-answer scoring, excluding dialogue and follow-ups.
+
+- Mean within-answer sample standard deviation measures repeatability in score points. Lower means less variation.
+- Mean absolute error measures distance from the score computed from human labels. Lower means closer agreement.
+- Slot accuracy is the fraction of hybrid labels matching reference labels across all runs.
+
+The report includes the model, raw scores and aggregate metrics. Failed calls stop the run. Check for a successful exit before using results.
+
 ## Status
 
 **Done**
@@ -159,10 +179,12 @@ All LLM calls use prompting only — no training, no fine-tuning. The rubric che
 **To do**
 
 1. **Data** — `data/few_shot.json` (one strong/mediocre/weak example per rubric) and `data/test_answers.json` (100–200 labeled answers with expected slot statuses and scores).
-2. **Evaluation** (`eval/`) — rubric-check accuracy against labeled answers, score consistency across runs, an LLM-only baseline for comparison.
+2. **Evaluation** — run the comparison on the human-labeled dataset and report the results.
 
 ---
 
 ## LLM use log (for report Section 6)
 
 Claude (Anthropic) was used for: Stress testing the backend code, creating the Streamlit interface, and updating the initial README.
+
+OpenAI ChatGPT (Codex) assisted with interview flow, UI updates, evidence validation, feedback batching, evaluation tooling and offline tests.

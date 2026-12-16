@@ -24,7 +24,7 @@ At the end of each question, difficulty changes by scoring.next_difficulty.
 
 The interview state is a plain dict so it can be stored in the UI and serialized to JSON.
 """
-from .scoring import next_difficulty, score_question
+from .scoring import STRONG_AT, next_difficulty, score_question
 from .tracker import RubricTracker
 
 PROBE_LIMIT = 2
@@ -41,6 +41,7 @@ def new_state(role: str, interview_type: str, job_description: str = None,
         "job_description": job_description,
         "n_questions": n_questions,
         "difficulty": START_DIFFICULTY,
+        "strong_streak": 0,
         "stage": "ASK",
         "question": None,
         "rubric": None,
@@ -121,7 +122,9 @@ def process_answer(state: dict, check: dict, skipped: bool = False) -> dict:
         })
         state["asked_ids"].append(q["id"])
         state["last_topic"] = q["topic"]
-        state["difficulty"] = next_difficulty(state["difficulty"], score)
+        streak = state.get("strong_streak", 0) + 1 if score >= STRONG_AT and not skipped else 0
+        state["difficulty"] = next_difficulty(state["difficulty"], score, streak)
+        state["strong_streak"] = streak % 2
         if action == "CLOSING":
             state["done"] = True
 

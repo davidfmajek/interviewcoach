@@ -1,0 +1,14 @@
+[
+  {
+    "question_id": "q_beh_001",
+    "role": "software engineer",
+    "answer": "In a course project, my teammate and I disagreed on the database. I had to choose one by Friday. I timed both options on our workload and shared the results. We agreed on SQLite and submitted a day early.",
+    "expected_slots": {"situation": "present", "task": "present", "action": "present", "result": "present"}
+  },
+  {
+    "question_id": "q_swe_001",
+    "role": "software engineer",
+    "answer": "It stores things somehow. I don't know how it works.",
+    "expected_slots": {"approach": "missing", "correctness": "missing", "complexity": "missing", "edge_cases": "missing"}
+  }
+]
