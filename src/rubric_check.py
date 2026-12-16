@@ -115,8 +115,9 @@ def check_answer(question: str, answer: str, rubric: dict, role: str = "software
             slots = result["slots"]
             # A slot marked present or partial must quote evidence.
             for name, v in slots.items():
-                if v["status"] != "missing" and not v["evidence"].strip():
-                    raise ValidationError(f"slot '{name}' has status {v['status']} but no evidence")
+                if v["status"] != "missing" and (
+                        not v["evidence"].strip() or v["evidence"].lower() not in answer.lower()):
+                    raise ValidationError(f"slot '{name}' has status {v['status']} without an exact quote")
                 if v["status"] == "missing":
                     v["evidence"] = ""
             return slots

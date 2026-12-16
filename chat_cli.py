@@ -1,6 +1,6 @@
-"""Run an interview in the terminal: python chat_cli.py [--role ...] [--type behavioral|technical] [--n 3]
+"""Run an interview in the terminal: python chat_cli.py [--role ...] [--type behavioral|technical|mixed] [--n 3]
 
-Dev tool for testing the backend before the Gradio UI is connected.
+Terminal interface for testing the backend.
 Type 'skip' to move on, or 'quit' to stop.
 """
 import argparse
@@ -18,12 +18,15 @@ def show_panel(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--role", default="software engineer")
-    ap.add_argument("--type", default="behavioral", choices=["behavioral", "technical"])
+    ap.add_argument("--type", default="behavioral", choices=["behavioral", "technical", "mixed"])
     ap.add_argument("--n", type=int, default=3, help="number of questions")
     ap.add_argument("--job", default=None, help="optional job description text")
     args = ap.parse_args()
 
-    state, first = start_interview(args.role, args.type, args.job, args.n)
+    try:
+        state, first = start_interview(args.role, args.type, args.job, args.n)
+    except ValueError as error:
+        ap.error(str(error))
     print(f"\nInterviewer: {first}\n")
     while True:
         try:

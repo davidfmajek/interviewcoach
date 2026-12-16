@@ -10,19 +10,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import json
 import streamlit as st
-from src.interview import start_interview, run_turn
+from src.interview import get_panel, start_interview, run_turn
+from src.scoring import question_limit
+from src.reply import build_scorecard
 from src import llm
 
 
-def _technical_roles() -> list[str]:
+def _questions():
     data = Path(__file__).resolve().parent.parent / "data" / "questions.json"
-    questions = json.loads(data.read_text())
+    return json.loads(data.read_text(encoding="utf-8"))
+
+
+def _technical_roles(questions):
     return sorted({r for q in questions if q["type"] == "technical"
                    for r in q.get("roles", []) if r != "any"})
 
 st.set_page_config(page_title="InterviewCoach", layout="wide")
 
-SLOT_MARKER = {"present": "+", "partial": "~", "missing": "-"}
+SLOT_MARKER = {"present": ":green[Present]", "partial": ":orange[Partial]", "missing": ":red[Missing]"}
 DIFFICULTY_LABEL = {1: "Easy", 2: "Medium", 3: "Hard"}
 STAGE_LABEL = {
     "ASK":        "Listening",
@@ -68,22 +73,36 @@ if "started" not in st.session_state:
     st.write("Practice behavioral and technical interviews with rubric-based feedback.")
     st.divider()
 
-    with st.form("setup"):
-        col_a, col_b = st.columns(2)
-        with col_a:
-            interview_type = st.radio(
-                "Interview type", ["behavioral", "technical"], horizontal=True
-            )
-            role = st.selectbox("Role", _technical_roles(), key="role_select")
-            if interview_type == "behavioral":
-                st.caption("Behavioral questions are general and work for any role.")
-            else:
-                st.caption(ROLE_DESCRIPTIONS.get(role, "Questions are selected based on role."))
-        with col_b:
-            n_questions = st.slider("Number of questions", min_value=1, max_value=10, value=5)
-            job_desc = st.text_area("Job description (optional)", height=100)
+    questions = _questions()
+    col_a, col_b = st.columns(2)
+    with col_a:
+        interview_type = st.radio(
+            "Interview type", ["behavioral", "technical", "mixed"], horizontal=True
+        )
+        role = st.selectbox("Role", _technical_roles(questions), key="role_select")
+        if interview_type == "behavioral":
+            st.caption("Behavioral questions are general and work for any role.")
+        else:
+            if interview_type == "mixed":
+                st.caption("Behavioral and technical questions alternate, starting with behavioral.")
+            st.caption(ROLE_DESCRIPTIONS.get(role, "Questions are selected based on role."))
+    with col_b:
+        limit = min(10, question_limit(questions, interview_type, role))
+        minimum = 2 if interview_type == "mixed" else 1
+        if limit < minimum:
+            st.warning("Too few questions for this selection.")
+            st.stop()
+        if limit == minimum:
+            n_questions = limit
+            st.caption(f"Number of questions — {limit}")
+        else:
+            n_questions = st.slider("Number of questions", minimum, limit, min(5, limit))
+        job_desc = st.text_area("Job description (optional)", height=100)
 
-        submitted = st.form_submit_button("Start Interview", type="primary", use_container_width=True)
+    st.caption("Each criterion earns full, half or zero credit. Scores round down. "
+               "Two consecutive scores of 75 or higher raise the difficulty. "
+               "Skipping keeps any credit already earned.")
+    submitted = st.button("Start Interview", type="primary", use_container_width=True)
 
     if submitted:
         try:
@@ -98,8 +117,7 @@ if "started" not in st.session_state:
         st.session_state.interview_state = state
         st.session_state.messages = [{"role": "assistant", "content": first_message}]
         st.session_state.current_question = state["question"]["text"]
-        st.session_state.panel = None
-        st.session_state.display_slots = None
+        st.session_state.panel = get_panel(state)
         st.session_state.scorecard = None
         st.rerun()
 
@@ -113,7 +131,7 @@ else:
         state = st.session_state.interview_state
         itype = state["interview_type"]
         role = state["role"].title()
-        subtitle = "Behavioral Interview" if itype == "behavioral" else f"{role} — Technical Interview"
+        subtitle = "Behavioral Interview" if itype == "behavioral" else f"{role} — {itype.title()} Interview"
         st.header(f"InterviewCoach — {subtitle}")
 
         for msg in st.session_state.messages:
@@ -123,10 +141,27 @@ else:
         done = state.get("done", False)
 
         if not done:
+            left, right = st.columns(2)
+            skip = left.button("Skip question")
+            if right.button("End interview"):
+                if not state["results"]:
+                    _reset()
+                else:
+                    state["done"] = True
+                    state["stage"] = "CLOSING"
+                    st.session_state.panel = None
+                    st.session_state.scorecard = build_scorecard(state)
+                    st.session_state.messages.append(
+                        {"role": "assistant", "content": st.session_state.scorecard["feedback"]}
+                    )
+                st.rerun()
+            st.caption("Ending early scores only completed questions and discards the current one.")
             voice_mode = st.toggle("Voice input", key="voice_mode")
             answer = None
 
-            if voice_mode:
+            if skip:
+                answer = "skip"
+            elif voice_mode:
                 audio = st.audio_input("Click the mic to record your answer")
                 if audio is not None:
                     audio_bytes = audio.read()
@@ -135,8 +170,8 @@ else:
                         with st.spinner("Transcribing..."):
                             try:
                                 answer = llm.transcribe(audio_bytes)
-                            except llm.LLMError as e:
-                                st.error(str(e))
+                            except llm.LLMError:
+                                st.error("Transcription unavailable. Try typing your answer.")
             else:
                 st.session_state.pop("_last_audio", None)
                 answer = st.chat_input("Your answer, or type 'skip' to move on")
@@ -149,9 +184,6 @@ else:
                 st.session_state.interview_state = out["state"]
                 new_panel = out["panel"]
                 st.session_state.panel = new_panel
-                # Freeze rubric display on previous question's final slots during transition
-                if new_panel["probes_used"] > 0 or new_panel["stage"] != "ASK":
-                    st.session_state.display_slots = new_panel["slots"]
                 st.session_state.current_question = out["state"]["question"]["text"]
                 st.session_state.messages.append(
                     {"role": "assistant", "content": out["reply"]}
@@ -187,11 +219,10 @@ else:
 
             st.divider()
 
-            # Rubric slots (hold previous question's state until first answer on new question)
-            display_slots = st.session_state.get("display_slots") or panel["slots"]
+            display_slots = panel["slots"]
             st.subheader("Rubric")
             for slot, status in display_slots.items():
-                st.write(f"`{SLOT_MARKER[status]}`  {_pretty(slot)}")
+                st.write(f"{SLOT_MARKER[status]}  {_pretty(slot)}")
 
             # Current question for reference
             if not done and "current_question" in st.session_state:
@@ -205,6 +236,8 @@ else:
             st.divider()
             overall = scorecard["overall_score"]
             st.metric("Overall score", f"{overall} / 100")
+            color = "green" if overall >= 75 else "orange" if overall >= 50 else "red"
+            st.markdown(f":{color}[{_score_label(overall)}]")
             st.progress(overall / 100)
 
             st.subheader("Per question")
@@ -222,10 +255,12 @@ else:
                     for slot, status in q["slots"].items():
                         evidence = q.get("evidence", {}).get(slot, "")
                         if evidence:
-                            st.write(f"`{SLOT_MARKER[status]}`  **{_pretty(slot)}** — _{evidence}_")
+                            st.write(f"{SLOT_MARKER[status]}  **{_pretty(slot)}** — _{evidence}_")
                         else:
-                            st.write(f"`{SLOT_MARKER[status]}`  **{_pretty(slot)}**")
+                            st.write(f"{SLOT_MARKER[status]}  **{_pretty(slot)}**")
                     if q.get("feedback"):
                         st.write(q["feedback"])
 
-            st.write(scorecard["feedback"])
+            st.download_button("Download scorecard", json.dumps(scorecard, indent=2),
+                               "interview-scorecard.json", "application/json")
+
