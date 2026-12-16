@@ -1,7 +1,8 @@
 # InterviewCoach
 
-A mock interview coach for behavioral and technical interviews. A rule-based **dialogue manager** controls the interview (what to ask, when to probe, when to move on), while an LLM only judges answers against a rubric and words the replies. Group 6, CMSC 412/612 Neurosymbolic Text Generation, UMBC.
+A mock interview coach for behavioral and technical interviews. A rule-based dialogue manager controls the interview — what to ask, when to probe, when to move on — while an LLM judges answers against a rubric and words the replies.
 
+Group 6 · CMSC 412/612 Neurosymbolic Text Generation · UMBC
 Team: David Majekodunmi (core system), Joey Peralta (UI and evaluation), Minasse Betru (data and rubrics).
 
 ---
@@ -9,40 +10,42 @@ Team: David Majekodunmi (core system), Joey Peralta (UI and evaluation), Minasse
 ## How it works
 
 ```
-user answer -> LLM rubric check -> rubric tracker -> dialogue manager -> LLM reply -> bot message
-                (JSON, validated)   (slot statuses)   (fixed rules)      (wording only)
+user answer
+    → rubric check (LLM, temp=0, JSON)
+    → tracker (keeps best slot status)
+    → dialogue manager (fixed rules, no LLM)
+    → reply generator (LLM words the response)
+    → bot message
 ```
 
-1. **Rubric check** (`src/rubric_check.py`): the LLM labels each rubric slot as `present`, `partial` or `missing` with a quoted piece of evidence. Output is validated against a JSON schema built from the rubric and retried up to 3 times if invalid.
-2. **Rubric tracker** (`src/tracker.py`): keeps the best status seen for each slot across all answers to a question. A slot never degrades.
-3. **Dialogue manager** (`src/dialogue_manager.py`): decides the next action with fixed rules, never the LLM.
-4. **Reply generator** (`src/reply.py`): the LLM words a probe, hint, or transition. Questions are appended verbatim from the question bank.
-5. **Scoring** (`src/scoring.py`): question scores, adaptive difficulty, and question selection with no repeats — all in plain code.
+**Rubric check** (`src/rubric_check.py`) — The LLM labels each slot as `present`, `partial`, or `missing` with a quoted piece of evidence. Output is validated against a JSON schema and retried up to 3 times if invalid. Job description context is included when provided.
 
-### Dialogue manager
+**Rubric tracker** (`src/tracker.py`) — Keeps the best status seen for each slot across all answers to a question. A slot never degrades.
 
-Stages: `ASK`, `PROBE`, `HINT`, `TRANSITION`, `CLOSING`. After each answer, the first matching rule applies:
+**Dialogue manager** (`src/dialogue_manager.py`) — Decides the next action with five fixed rules, never the LLM. After each answer, the first matching rule applies:
 
-1. The user types `skip`, `pass` or `next` → move on.
+1. User typed `skip`, `pass`, or `next` → move on.
 2. Every slot is `present` → move on.
-3. Two follow-ups already used (probe limit) → move on.
-4. The last follow-up did not improve its slot → `HINT` on that slot.
-5. Otherwise → `PROBE` the first `missing` slot, then any `partial` one.
+3. Two follow-ups already used → move on.
+4. Last follow-up did not improve its slot → give a hint on that slot.
+5. Otherwise → probe the first missing slot, then any partial one.
 
-"Move on" is `TRANSITION`, or `CLOSING` after the last question. A hint counts as a follow-up, so each question gets at most two follow-ups total.
+"Move on" is `TRANSITION`, or `CLOSING` after the last question. Each question gets at most two follow-ups total.
 
-### Scoring
+**Reply generator** (`src/reply.py`) — The LLM words the probe, hint, or transition. Questions are appended verbatim from the question bank; the LLM never writes questions.
 
-Score per question = 100 × mean of slot values (`present` = 1, `partial` = 0.5, `missing` = 0), rounded down. Difficulty (1–3) goes up one level at ≥ 75, down one below 50, and stays otherwise. Overall score is the floor of the mean of question scores.
+**Scoring** (`src/scoring.py`) — Score = `floor(100 × mean of slot values)` where present = 1, partial = 0.5, missing = 0. Difficulty (1–3) goes up at ≥ 75, down below 50. Question selection avoids repeats and back-to-back topics.
 
-### Rubrics
+---
 
-| ID          | Used for                 | Slots                                               |
-| ----------- | ------------------------ | --------------------------------------------------- |
-| `star`      | All behavioral questions | situation, task, action, result                     |
-| `technical` | SWE, MLE, data engineer  | approach, correctness, complexity, edgecases        |
-| `product`   | Product manager          | problemframing, approach, tradeoffs, successmetrics |
-| `security`  | Cybersecurity engineer   | threat, approach, correctness, depth                |
+## Rubrics
+
+| ID | Used for | Slots |
+|---|---|---|
+| `star` | Behavioral | situation, task, action, result |
+| `technical` | SWE, MLE, data engineer | approach, correctness, complexity, edge cases |
+| `product` | Product manager | problem framing, approach, tradeoffs, success metrics |
+| `security` | Cybersecurity engineer | threat, approach, correctness, depth |
 
 ---
 
@@ -53,28 +56,30 @@ git clone https://github.com/davidfmajek/interviewcoach.git
 cd interviewcoach
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env     # then add your OPENAI_API_KEY
+cp .env.example .env   # add your OPENAI_API_KEY
 ```
 
 The default model is `gpt-6-luna`. To override, set `OPENAI_MODEL` in `.env`. Never commit `.env`.
 
-Quick check that the key and model work:
+Verify the key and model work:
 
 ```bash
-python -m src.llm    # should print a short greeting
+python -m src.llm
 ```
 
 ---
 
-## Run it
+## Running the app
 
-**Web interface (Streamlit):**
+**Web interface:**
 
 ```bash
 streamlit run app/app.py
 ```
 
-Opens at `http://localhost:8501`. Choose a role and interview type, optionally paste a job description, set the number of questions, and press Start. The side panel shows the stage, question number, difficulty, follow-ups used, and rubric progress ( present, partial, missing). A scorecard appears at the end.
+Opens at `http://localhost:8501`. Pick a role, interview type, and number of questions. Optionally paste a job description — it is passed to the rubric check and reply prompts for context. The side panel shows question progress, difficulty, follow-ups used, and rubric slot status in real time. A scored breakdown appears at the end.
+
+Voice input is available via a toggle in the interview screen. It records audio in the browser and transcribes it with OpenAI Whisper before submitting.
 
 **Terminal (developer tool):**
 
@@ -83,65 +88,67 @@ python chat_cli.py --n 3                    # behavioral, 3 questions
 python chat_cli.py --type technical --n 3   # technical
 ```
 
-Type `skip` to move on or `quit` to stop. Each reply is followed by a status line showing stage, difficulty, follow-ups, and slot statuses. A scorecard prints at the end.
+Type `skip` to move on or `quit` to stop.
 
 **From code:**
 
 ```python
 from src.interview import start_interview, run_turn
 
-state, first_message = start_interview("software engineer", "behavioral", job_description=None, n_questions=5)
-out = run_turn(state, "my answer...")
-out["reply"]       # what the interviewer says
-out["panel"]       # stage, difficulty, slot statuses, follow-ups, question number
-out["done"]        # True when the interview is over
-out["scorecard"]   # filled only when done
-state = out["state"]  # plain dict, JSON-serializable; pass it back next turn
+state, first_message = start_interview("software engineer", "technical", n_questions=5)
+out = run_turn(state, "my answer here")
+
+out["reply"]      # interviewer's response
+out["panel"]      # stage, difficulty, rubric slots, follow-ups, question number
+out["done"]       # True when the interview is finished
+out["scorecard"]  # filled only when done
+state = out["state"]  # plain dict, JSON-serializable; pass back next turn
 ```
 
 ---
 
 ## Question bank
 
-88 questions across 5 technical roles and a general behavioral set.
+88 questions across 5 roles.
 
 | Type | Role | Easy | Medium | Hard | Total |
 |---|---|---|---|---|---|
-| Behavioral | any role | 7 | 12 | 10 | 29 |
+| Behavioral | any | 7 | 12 | 10 | 29 |
 | Technical | software engineer | 5 | 9 | 7 | 21 |
 | Technical | machine learning engineer | 3 | 4 | 3 | 10 |
 | Technical | product manager | 3 | 4 | 3 | 10 |
 | Technical | cybersecurity engineer | 3 | 4 | 3 | 10 |
 | Technical | data engineer | 2 | 3 | 3 | 8 |
 
-Behavioral questions use the STAR rubric and work for any role. Technical questions are role-specific and use the rubric that matches the role. Adding a new role requires adding questions tagged with that role to `data/questions.json`; the UI dropdown updates automatically.
+Behavioral questions use the STAR rubric and work for any role. Adding a new role only requires adding questions tagged with that role to `data/questions.json` — the UI dropdown updates automatically.
 
 ---
 
 ## Repo layout
 
 ```
-chat_cli.py            terminal chat for testing the backend
-app/app.py             Streamlit web interface
+app/app.py              Streamlit web interface
+chat_cli.py             terminal interface for backend testing
 src/
-  llm.py               OpenAI client with retries and backoff
-  rubric_check.py      rubric-check prompt, JSON schema, validation
-  tracker.py           rubric tracker (keeps best slot status)
-  dialogue_manager.py  state machine and transition rules
-  scoring.py           scoring, adaptive difficulty, question selection
-  reply.py             reply prompts, template fallbacks, scorecard feedback
-  interview.py         start_interview() and run_turn()
+  llm.py                OpenAI client, retries, backoff, Whisper transcription
+  rubric_check.py       rubric check prompt, JSON schema validation
+  tracker.py            slot tracker (best status per question, never degrades)
+  dialogue_manager.py   state machine, 5 transition rules
+  scoring.py            scoring, adaptive difficulty, question selection
+  reply.py              reply prompts, scorecard feedback, per-question feedback
+  interview.py          start_interview() and run_turn()
 data/
-  questions.json       88 questions tagged by type, role, topic, difficulty
-  rubrics.json         4 rubrics (star, technical, product, security)
-docs/data_format.md    agreed data formats for questions, rubrics, scorecards
+  questions.json        88 questions tagged by type, role, topic, difficulty
+  rubrics.json          4 rubrics with slot definitions
+docs/
+  data_format.md        data format reference
 ```
 
 ---
 
 ## Models and prompting
 
-All LLM calls use prompting only — no training, no fine-tuning. The rubric check runs at temperature 0 for consistent scores. The reply generator runs at temperature 0.5 for natural variation. Both use plain ASCII punctuation in their system prompts to avoid encoding issues. Optional few-shot examples load from `data/few_shot.json` if present.
+All LLM calls use prompting only — no fine-tuning. The rubric check runs at temperature 0 for consistency. The reply generator runs at temperature 0.5 for natural variation. Optional few-shot examples load from `data/few_shot.json` if the file exists.
 
 ---
 
@@ -149,20 +156,21 @@ All LLM calls use prompting only — no training, no fine-tuning. The rubric che
 
 **Done**
 
-- Core backend end to end: rubric check, tracker, dialogue manager, scoring, reply generator.
-- Streamlit web UI with live side panel (progress bar, difficulty color, rubric slots, current question reference) and scorecard.
+- Core pipeline: rubric check, tracker, dialogue manager, scoring, reply generator.
+- Streamlit UI with live side panel, voice input (Whisper), and end-of-interview scorecard with per-question feedback and evidence quotes.
 - Terminal CLI for backend testing.
-- 88-question bank across 5 roles and 4 rubrics.
-- Adaptive difficulty, topic-avoidance, no-repeat question selection.
-- Verified end to end against the real model (`gpt-6-luna`): JSON valid, slot statuses sensible, probes and hints read naturally.
+- 88 questions across 5 roles and 4 rubrics.
+- Adaptive difficulty, topic avoidance, and no-repeat question selection.
+- Job description context passed into rubric check and reply prompts.
 
 **To do**
 
-1. **Data** — `data/few_shot.json` (one strong/mediocre/weak example per rubric) and `data/test_answers.json` (100–200 labeled answers with expected slot statuses and scores).
-2. **Evaluation** (`eval/`) — rubric-check accuracy against labeled answers, score consistency across runs, an LLM-only baseline for comparison.
+- `data/few_shot.json` — one strong/mediocre/weak example per rubric for few-shot prompting.
+- `data/test_answers.json` — 100–200 labeled answers for evaluation.
+- `eval/` — rubric-check accuracy, score consistency, LLM-only baseline.
 
 ---
 
-## LLM use log (for report Section 6)
+## LLM use log
 
-Claude (Anthropic) was used for: Stress testing the backend code, creating the Streamlit interface, and updating the initial README.
+Claude (Anthropic) was used for stress testing the backend, building the Streamlit interface, and drafting documentation.
