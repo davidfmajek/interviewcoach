@@ -36,7 +36,7 @@ Use an empty string for "missing".
 {{"slots": {{"<slot_name>": {{"status": "present|partial|missing", "evidence": "<quote or empty>"}}}}}}
 {examples}"""
 
-USER_TEMPLATE = """Role: {role}
+USER_TEMPLATE = """Role: {role}{job_desc}
 Question: {question}
 
 Rubric slots:
@@ -91,7 +91,7 @@ def format_examples(examples) -> str:
 
 
 def check_answer(question: str, answer: str, rubric: dict, role: str = "software engineer",
-                 examples=None) -> dict:
+                 examples=None, job_description: str = None) -> dict:
     """Return {slot_name: {"status": ..., "evidence": ...}} for the rubric's slots.
 
     Validates the model output against the rubric's schema and retries when invalid.
@@ -99,10 +99,12 @@ def check_answer(question: str, answer: str, rubric: dict, role: str = "software
     """
     schema = build_schema(rubric)
     slot_lines = "\n".join(f"- {s['name']}: {s['description']}" for s in rubric["slots"])
+    job_desc = f"\nJob description: {job_description[:500]}" if job_description else ""
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT.format(examples=format_examples(examples))},
         {"role": "user", "content": USER_TEMPLATE.format(
-            role=role, question=question, slot_lines=slot_lines, answer=answer.strip())},
+            role=role, job_desc=job_desc, question=question,
+            slot_lines=slot_lines, answer=answer.strip())},
     ]
 
     last_error = None

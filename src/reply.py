@@ -51,6 +51,15 @@ Question scores: {scores}
 Slot results across questions:
 {slot_summary}"""
 
+PER_QUESTION_FEEDBACK_INSTRUCTION = """Write 1 to 2 sentences of feedback for the candidate on \
+this specific interview question. Be specific: name what they covered well and what they missed or \
+left vague. Plain text, no lists. Do not start with "You scored" or repeat the score.
+
+Question: {question}
+Score: {score}/100
+Slots covered well: {covered}
+Slots missed or incomplete: {missed}"""
+
 
 def _clip(text: str, limit: int = 1500) -> str:
     text = text.strip()
@@ -163,10 +172,30 @@ def build_scorecard(state: dict) -> dict:
         feedback = (f"You finished with an overall score of {overall}/100. "
                     f"Your strongest area was {best}; the one to work on most is {worst}.")
 
+    per_question = []
+    for r in results:
+        covered = [n for n, s in r["slots"].items() if s == "present"]
+        missed = [n for n, s in r["slots"].items() if s != "present"]
+        q_instruction = PER_QUESTION_FEEDBACK_INSTRUCTION.format(
+            question=r.get("question_text", ""),
+            score=r["score"],
+            covered=", ".join(covered) or "nothing",
+            missed=", ".join(missed) or "nothing",
+        )
+        q_feedback = _ask_llm(state, q_instruction) or ""
+        per_question.append({
+            "question_id": r["question_id"],
+            "question_text": r.get("question_text", ""),
+            "difficulty": r["difficulty"],
+            "score": r["score"],
+            "probes_used": r["followups_used"],
+            "slots": r["slots"],
+            "evidence": r.get("evidence", {}),
+            "feedback": q_feedback,
+        })
+
     return {
         "overall_score": overall,
-        "per_question": [
-            {"question_id": r["question_id"], "difficulty": r["difficulty"], "score": r["score"],
-             "probes_used": r["followups_used"], "slots": r["slots"]} for r in results],
+        "per_question": per_question,
         "feedback": feedback,
     }

@@ -90,6 +90,18 @@ def chat_json(messages, temperature=0.0, model=None) -> dict:
         raise LLMError(f"Model returned invalid JSON: {text[:200]!r}") from e
 
 
+def transcribe(audio_bytes: bytes) -> str:
+    """Transcribe audio using OpenAI Whisper. Returns the transcribed text."""
+    import io
+    buf = io.BytesIO(audio_bytes)
+    buf.name = "audio.wav"
+    try:
+        result = _get_client().audio.transcriptions.create(model="whisper-1", file=buf)
+        return result.text.strip()
+    except Exception as e:
+        raise LLMError(f"Transcription failed: {e}") from e
+
+
 if __name__ == "__main__":
     # Quick manual check: python -m src.llm
     print(chat([{"role": "user", "content": "Say hello in five words."}]))

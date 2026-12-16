@@ -73,7 +73,8 @@ def run_turn(state: dict, user_answer: str) -> dict:
     else:
         try:
             check = check_answer(state["question"]["text"], user_answer, state["rubric"],
-                                 role=state["role"], examples=_examples(state["rubric"]["id"]))
+                                 role=state["role"], examples=_examples(state["rubric"]["id"]),
+                                 job_description=state.get("job_description"))
         except RubricCheckError:
             # State is unchanged, so the user can simply try again.
             return {"reply": "Sorry, I had trouble processing that. Could you rephrase or send it again?",

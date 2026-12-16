@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import json
 import streamlit as st
 from src.interview import start_interview, run_turn
+from src import llm
 
 
 def _technical_roles() -> list[str]:
@@ -21,8 +22,8 @@ def _technical_roles() -> list[str]:
 
 st.set_page_config(page_title="InterviewCoach", layout="wide")
 
-SLOT_ICON = {"present": "✅", "partial": "🟡", "missing": "⬜"}
-DIFFICULTY_LABEL = {1: "🟢 Easy", 2: "🟡 Medium", 3: "🔴 Hard"}
+SLOT_MARKER = {"present": "+", "partial": "~", "missing": "-"}
+DIFFICULTY_LABEL = {1: "Easy", 2: "Medium", 3: "Hard"}
 STAGE_LABEL = {
     "ASK":        "Listening",
     "PROBE":      "Following up",
@@ -46,12 +47,12 @@ def _pretty(name: str) -> str:
     return name.replace("_", " ").title()
 
 
-def _score_color(score: int) -> str:
+def _score_label(score: int) -> str:
     if score >= 75:
-        return "🟢"
+        return "Strong"
     if score >= 50:
-        return "🟡"
-    return "🔴"
+        return "Fair"
+    return "Needs work"
 
 
 def _reset():
@@ -98,6 +99,7 @@ if "started" not in st.session_state:
         st.session_state.messages = [{"role": "assistant", "content": first_message}]
         st.session_state.current_question = state["question"]["text"]
         st.session_state.panel = None
+        st.session_state.display_slots = None
         st.session_state.scorecard = None
         st.rerun()
 
@@ -121,13 +123,35 @@ else:
         done = state.get("done", False)
 
         if not done:
-            answer = st.chat_input("Your answer, or type 'skip' to move on")
+            voice_mode = st.toggle("Voice input", key="voice_mode")
+            answer = None
+
+            if voice_mode:
+                audio = st.audio_input("Click the mic to record your answer")
+                if audio is not None:
+                    audio_bytes = audio.read()
+                    if audio_bytes != st.session_state.get("_last_audio"):
+                        st.session_state._last_audio = audio_bytes
+                        with st.spinner("Transcribing..."):
+                            try:
+                                answer = llm.transcribe(audio_bytes)
+                            except llm.LLMError as e:
+                                st.error(str(e))
+            else:
+                st.session_state.pop("_last_audio", None)
+                answer = st.chat_input("Your answer, or type 'skip' to move on")
+
             if answer:
-                st.session_state.messages.append({"role": "user", "content": answer})
-                with st.spinner(""):
+                display = answer
+                st.session_state.messages.append({"role": "user", "content": display})
+                with st.spinner("Evaluating your answer..."):
                     out = run_turn(st.session_state.interview_state, answer)
                 st.session_state.interview_state = out["state"]
-                st.session_state.panel = out["panel"]
+                new_panel = out["panel"]
+                st.session_state.panel = new_panel
+                # Freeze rubric display on previous question's final slots during transition
+                if new_panel["probes_used"] > 0 or new_panel["stage"] != "ASK":
+                    st.session_state.display_slots = new_panel["slots"]
                 st.session_state.current_question = out["state"]["question"]["text"]
                 st.session_state.messages.append(
                     {"role": "assistant", "content": out["reply"]}
@@ -156,23 +180,24 @@ else:
                 f"**Stage:** {STAGE_LABEL.get(panel['stage'], panel['stage'])}"
             )
 
-            # Follow-up dots
-            fu_filled = "●" * panel["probes_used"]
-            fu_empty = "○" * (panel["probe_limit"] - panel["probes_used"])
-            st.caption(f"Follow-ups: {fu_filled}{fu_empty}  ({panel['probes_used']}/{panel['probe_limit']})")
+            # Follow-up count
+            fu_used = panel["probes_used"]
+            fu_limit = panel["probe_limit"]
+            st.caption(f"Follow-ups used: {fu_used} of {fu_limit}")
 
             st.divider()
 
-            # Rubric slots
+            # Rubric slots (hold previous question's state until first answer on new question)
+            display_slots = st.session_state.get("display_slots") or panel["slots"]
             st.subheader("Rubric")
-            for slot, status in panel["slots"].items():
-                st.write(f"{SLOT_ICON[status]}  {_pretty(slot)}")
+            for slot, status in display_slots.items():
+                st.write(f"`{SLOT_MARKER[status]}`  {_pretty(slot)}")
 
             # Current question for reference
             if not done and "current_question" in st.session_state:
                 st.divider()
                 st.caption("Current question")
-                st.info(st.session_state.current_question, icon="❓")
+                st.markdown(f"*{st.session_state.current_question}*")
 
         # Scorecard
         scorecard = st.session_state.get("scorecard")
@@ -184,15 +209,23 @@ else:
 
             st.subheader("Per question")
             for i, q in enumerate(scorecard["per_question"], 1):
-                icon = _score_color(q["score"])
                 n_fu = q["probes_used"]
                 label = (
-                    f"{icon} Q{i} — {q['score']}/100  "
-                    f"({DIFFICULTY_LABEL[q['difficulty']].split()[1]}, "
+                    f"Q{i} — {q['score']}/100  "
+                    f"({DIFFICULTY_LABEL[q['difficulty']]}, "
+                    f"{_score_label(q['score'])}, "
                     f"{n_fu} follow-up{'s' if n_fu != 1 else ''})"
                 )
                 with st.expander(label):
+                    if q.get("question_text"):
+                        st.caption(q["question_text"])
                     for slot, status in q["slots"].items():
-                        st.write(f"{SLOT_ICON[status]}  {_pretty(slot)}")
+                        evidence = q.get("evidence", {}).get(slot, "")
+                        if evidence:
+                            st.write(f"`{SLOT_MARKER[status]}`  **{_pretty(slot)}** — _{evidence}_")
+                        else:
+                            st.write(f"`{SLOT_MARKER[status]}`  **{_pretty(slot)}**")
+                    if q.get("feedback"):
+                        st.write(q["feedback"])
 
-            st.info(scorecard["feedback"])
+            st.write(scorecard["feedback"])

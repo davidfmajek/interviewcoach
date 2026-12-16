@@ -112,10 +112,12 @@ def process_answer(state: dict, check: dict, skipped: bool = False) -> dict:
         q = state["question"]
         state["results"].append({
             "question_id": q["id"],
+            "question_text": q["text"],
             "difficulty": q["difficulty"],
             "score": score,
             "followups_used": state["followups_used"],
             "slots": tracker.statuses(),
+            "evidence": dict(tracker.evidence),
         })
         state["asked_ids"].append(q["id"])
         state["last_topic"] = q["topic"]
