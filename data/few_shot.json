@@ -1,0 +1,274 @@
+{
+  "star": [
+    {
+      "question": "Tell me about a time you had to work with a client or user who was unhappy.",
+      "answer": "Last spring I was on the help desk at my university library when a grad student lost access to a database two days before her thesis was due. My job was to get her back in that day. I traced it to an expired proxy certificate, escalated to IT with the error logs, and emailed her the papers she needed in the meantime. Access was restored in four hours and she submitted on time.",
+      "slots": {
+        "situation": {
+          "status": "present",
+          "evidence": "Last spring I was on the help desk at my university library"
+        },
+        "task": {
+          "status": "present",
+          "evidence": "My job was to get her back in that day"
+        },
+        "action": {
+          "status": "present",
+          "evidence": "I traced it to an expired proxy certificate, escalated to IT with the error logs"
+        },
+        "result": {
+          "status": "present",
+          "evidence": "Access was restored in four hours and she submitted on time"
+        }
+      }
+    },
+    {
+      "question": "Tell me about a time you had to work with a client or user who was unhappy.",
+      "answer": "At my internship a customer was upset about a bug in our export feature. I looked into it and pushed a fix. They were happier after that.",
+      "slots": {
+        "situation": {
+          "status": "present",
+          "evidence": "At my internship a customer was upset about a bug in our export feature"
+        },
+        "task": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "action": {
+          "status": "partial",
+          "evidence": "I looked into it and pushed a fix"
+        },
+        "result": {
+          "status": "partial",
+          "evidence": "They were happier after that"
+        }
+      }
+    },
+    {
+      "question": "Tell me about a time you had to work with a client or user who was unhappy.",
+      "answer": "I think with unhappy clients you just have to stay calm and listen to them. I'm really good with people.",
+      "slots": {
+        "situation": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "task": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "action": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "result": {
+          "status": "missing",
+          "evidence": ""
+        }
+      }
+    }
+  ],
+  "technical": [
+    {
+      "question": "How would you remove duplicate values from an unsorted list while keeping the original order?",
+      "answer": "I'd walk the list once with a hash set of values I've seen and an output list. If a value isn't in the set I add it to both, otherwise I skip it. That's O(n) time on average and O(n) space. An empty list returns empty, and if the values are unhashable I'd need to serialize them or fall back to an O(n^2) scan.",
+      "slots": {
+        "approach": {
+          "status": "present",
+          "evidence": "walk the list once with a hash set of values I've seen and an output list"
+        },
+        "correctness": {
+          "status": "present",
+          "evidence": "If a value isn't in the set I add it to both, otherwise I skip it"
+        },
+        "complexity": {
+          "status": "present",
+          "evidence": "O(n) time on average and O(n) space"
+        },
+        "edge_cases": {
+          "status": "present",
+          "evidence": "An empty list returns empty, and if the values are unhashable"
+        }
+      }
+    },
+    {
+      "question": "How would you remove duplicate values from an unsorted list while keeping the original order?",
+      "answer": "I'd loop through and append each item to a new list if it isn't already in that list. It's kind of slow for big inputs.",
+      "slots": {
+        "approach": {
+          "status": "present",
+          "evidence": "loop through and append each item to a new list if it isn't already in that list"
+        },
+        "correctness": {
+          "status": "present",
+          "evidence": "append each item to a new list if it isn't already in that list"
+        },
+        "complexity": {
+          "status": "partial",
+          "evidence": "kind of slow for big inputs"
+        },
+        "edge_cases": {
+          "status": "partial",
+          "evidence": "big inputs"
+        }
+      }
+    },
+    {
+      "question": "How would you remove duplicate values from an unsorted list while keeping the original order?",
+      "answer": "I'd just convert it to a set and back to a list.",
+      "slots": {
+        "approach": {
+          "status": "partial",
+          "evidence": "convert it to a set and back to a list"
+        },
+        "correctness": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "complexity": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "edge_cases": {
+          "status": "missing",
+          "evidence": ""
+        }
+      }
+    }
+  ],
+  "product": [
+    {
+      "question": "Users say our app's search is bad. What would you do?",
+      "answer": "First I'd find out what bad means, since no results, wrong results and slow results are different problems. I'd pull the top failed queries and talk to a few users. If most failures are typos, I'd ship typo tolerance before touching ranking. The tradeoff is that fuzzy matching adds latency and can surface irrelevant items. I'd call it a success if zero-result searches drop from their baseline by a third and p95 latency stays under 300ms.",
+      "slots": {
+        "problem_framing": {
+          "status": "present",
+          "evidence": "no results, wrong results and slow results are different problems"
+        },
+        "approach": {
+          "status": "present",
+          "evidence": "pull the top failed queries and talk to a few users"
+        },
+        "tradeoffs": {
+          "status": "present",
+          "evidence": "fuzzy matching adds latency and can surface irrelevant items"
+        },
+        "success_metrics": {
+          "status": "present",
+          "evidence": "zero-result searches drop from their baseline by a third"
+        }
+      }
+    },
+    {
+      "question": "Users say our app's search is bad. What would you do?",
+      "answer": "I'd look at what people are searching for and improve the ranking algorithm. It might be expensive. Hopefully engagement goes up.",
+      "slots": {
+        "problem_framing": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "approach": {
+          "status": "partial",
+          "evidence": "look at what people are searching for and improve the ranking algorithm"
+        },
+        "tradeoffs": {
+          "status": "partial",
+          "evidence": "It might be expensive"
+        },
+        "success_metrics": {
+          "status": "partial",
+          "evidence": "Hopefully engagement goes up"
+        }
+      }
+    },
+    {
+      "question": "Users say our app's search is bad. What would you do?",
+      "answer": "I would add AI to the search bar because that's what everyone is doing now.",
+      "slots": {
+        "problem_framing": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "approach": {
+          "status": "partial",
+          "evidence": "add AI to the search bar"
+        },
+        "tradeoffs": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "success_metrics": {
+          "status": "missing",
+          "evidence": ""
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "question": "How would you store user passwords for a web application?",
+      "answer": "The main threat is a database leak followed by offline cracking. I'd never store plaintext. I'd hash each password with Argon2id and a unique random salt per user, tuned so a hash takes a few hundred milliseconds, which makes brute force and rainbow tables impractical. I'd also rate limit logins and offer MFA.",
+      "slots": {
+        "threat": {
+          "status": "present",
+          "evidence": "a database leak followed by offline cracking"
+        },
+        "approach": {
+          "status": "present",
+          "evidence": "hash each password with Argon2id and a unique random salt per user"
+        },
+        "correctness": {
+          "status": "present",
+          "evidence": "makes brute force and rainbow tables impractical"
+        },
+        "depth": {
+          "status": "present",
+          "evidence": "Argon2id and a unique random salt per user, tuned so a hash takes a few hundred milliseconds"
+        }
+      }
+    },
+    {
+      "question": "How would you store user passwords for a web application?",
+      "answer": "You don't want hackers to read them if they get in, so I would hash the passwords with SHA-256 before saving them.",
+      "slots": {
+        "threat": {
+          "status": "partial",
+          "evidence": "You don't want hackers to read them if they get in"
+        },
+        "approach": {
+          "status": "partial",
+          "evidence": "hash the passwords with SHA-256 before saving them"
+        },
+        "correctness": {
+          "status": "partial",
+          "evidence": "hash the passwords with SHA-256"
+        },
+        "depth": {
+          "status": "partial",
+          "evidence": "SHA-256"
+        }
+      }
+    },
+    {
+      "question": "How would you store user passwords for a web application?",
+      "answer": "I'd put them in a secure database and make sure only admins can see them.",
+      "slots": {
+        "threat": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "approach": {
+          "status": "partial",
+          "evidence": "only admins can see them"
+        },
+        "correctness": {
+          "status": "missing",
+          "evidence": ""
+        },
+        "depth": {
+          "status": "missing",
+          "evidence": ""
+        }
+      }
+    }
+  ]
+}
